@@ -70,6 +70,16 @@ export default function Footer() {
                   Enquiry form
                 </Link>
               </li>
+              <li>
+                <a
+                  href="/portal/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-silver/80 transition-colors hover:text-white cursor-pointer"
+                >
+                  Owner Portal ↗
+                </a>
+              </li>
             </ul>
             <p className="mt-6 text-sm leading-relaxed text-silver/50">
               Norwich, United Kingdom —<br />

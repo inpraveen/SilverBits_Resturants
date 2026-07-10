@@ -15,10 +15,9 @@ import {
   Stagger,
   StaggerItem,
   LineReveal,
-  Parallax,
   TiltCard,
 } from "@/components/motion";
-import RestaurantMock from "@/components/RestaurantMock";
+import Hero3DMount from "@/components/Hero3DMount";
 import Marquee from "@/components/Marquee";
 
 export const metadata: Metadata = {
@@ -104,7 +103,7 @@ export default function Home() {
         <div className="glow-silver absolute inset-0" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <Reveal y={0} delay={0.05}>
                 <p className="inline-flex items-center gap-2 rounded-full border border-line-dark px-4 py-1.5 text-[0.8rem] font-medium tracking-wide text-silver/80">
@@ -154,9 +153,9 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <Parallax distance={36}>
-              <RestaurantMock className="lg:translate-y-2" />
-            </Parallax>
+            <div className="flex justify-center lg:justify-end">
+              <Hero3DMount />
+            </div>
           </div>
         </div>
 

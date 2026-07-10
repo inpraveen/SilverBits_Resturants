@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-/** Placeholder for the Restaurant Direct live demo (Mumbai Restaurant).
- *  TODO: replace with the real demo URL when available. */
-export const DEMO_URL = "#demo";
+/** The demo CTA now plays an animated product film (see DemoVideo.tsx). */
+export { DemoCta } from "./DemoVideo";
 
 const base =
   "group inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 active:scale-[0.97] cursor-pointer";
@@ -33,32 +32,6 @@ export function PrimaryCta({
       {children}
       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
     </Link>
-  );
-}
-
-export function DemoCta({
-  dark = false,
-  size = "md",
-  children = "View Restaurant Direct Demo",
-}: {
-  dark?: boolean;
-  size?: "md" | "lg";
-  children?: React.ReactNode;
-}) {
-  return (
-    <a
-      href={DEMO_URL}
-      className={`${base} border ${
-        size === "lg" ? "px-8 py-4 text-base" : "px-6 py-3 text-[0.95rem]"
-      } ${
-        dark
-          ? "border-line-dark text-silver-bright hover:border-silver/60 hover:bg-white/[0.04]"
-          : "border-ink/15 text-ink hover:border-ink/40 hover:bg-ink/[0.03]"
-      }`}
-    >
-      <Play className="h-4 w-4" />
-      {children}
-    </a>
   );
 }
 

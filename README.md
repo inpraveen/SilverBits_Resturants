@@ -53,6 +53,20 @@ the `ADMIN_KEY` env var (defaults to `silverbits2026` — set your own in
 > Railway, Fly.io). On serverless hosts like Vercel the filesystem is
 > ephemeral — swap `lib/db.ts` for Supabase/Postgres before deploying there.
 
+## Demo film & Owner Portal (MVP)
+
+- **"View Restaurant Direct Demo"** buttons now play a 4-scene animated
+  product film in a modal (`components/DemoVideo.tsx`) — order → kitchen →
+  owner dashboard → 0% commission end card.
+- **Owner Portal** at `/portal` (opens from Restaurant Direct page & footer
+  in a new tab, separate sign-in at `/portal/login`). Demo credentials:
+  `owner@osterialumina.co.uk` / `demo2026` (override with
+  `PORTAL_DEMO_PASSWORD`). Features: today's KPIs + commission-saved counter,
+  hourly revenue chart, top dishes, low-stock alerts, live order queue with
+  status advance, and menu/inventory management (inline price & stock edits,
+  availability toggles, add dishes) — all backed by SQLite at
+  `data/restaurant.db` (auto-seeded, gitignored).
+
 ## Investor MVP prompt
 
 `INVESTOR-MVP-PROMPT.md` contains a self-contained one-shot prompt that

@@ -99,7 +99,16 @@ export default function RestaurantDirect() {
                   <DemoCta dark size="lg" />
                 </div>
                 <p className="mt-4 text-sm text-silver/55">
-                  Early access limited to the first 10 restaurants.
+                  Early access limited to the first 10 restaurants. Already a
+                  partner?{" "}
+                  <a
+                    href="/portal/login"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-silver underline decoration-silver/40 underline-offset-4 transition-colors hover:text-white cursor-pointer"
+                  >
+                    Open the Owner Portal ↗
+                  </a>
                 </p>
               </Reveal>
             </div>
