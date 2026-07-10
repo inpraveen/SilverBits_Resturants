@@ -21,7 +21,18 @@
       "WebFetch(domain:www.pinterest.com)",
       "Bash(gh auth *)",
       "Bash(git add *)",
-      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Silver Bits website: hybrid light/dark theme, product nav dropdown, restaurant showcase, premium animations *)"
+      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Silver Bits website: hybrid light/dark theme, product nav dropdown, restaurant showcase, premium animations *)",
+      "WebFetch(domain:silverbits.co.uk)",
+      "Bash(python3 -)",
+      "Bash(curl -s -X POST http://localhost:3000/api/enquiry -H 'Content-Type: application/json' -d '{\"name\":\"Test Investor Demo\",\"email\":\"demo@test.co.uk\",\"phone\":\"+44 7000 111222\",\"business\":\"Osteria Lumina\",\"interest\":\"Restaurant Direct — Early Access Pricing\",\"message\":\"Testing the lead pipeline end to end.\",\"source\":\"/enquiry?interest=early-access\"}')",
+      "Bash(curl -s \"http://localhost:3000/api/enquiry?key=silverbits2026\")",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s \"http://localhost:3000/api/enquiry?key=wrong\")",
+      "Bash(curl -s -X PATCH \"http://localhost:3000/api/enquiry?key=silverbits2026\" -H 'Content-Type: application/json' -d '{\"id\":1,\"status\":\"contacted\"}')",
+      "Bash(python3 -c \"import json,sys; print\\('status now:', json.load\\(sys.stdin\\)['enquiries'][0]['status']\\)\")",
+      "Bash(curl -s -X DELETE \"http://localhost:3000/api/enquiry?key=silverbits2026&id=1\")",
+      "Bash(python3 -c \"import json,sys; print\\('rows after delete:', len\\(json.load\\(sys.stdin\\)['enquiries']\\)\\)\")",
+      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Leads database + admin, full product catalogue, investor MVP prompt *)"
     ]
   }
 }

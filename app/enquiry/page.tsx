@@ -10,7 +10,29 @@ export const metadata: Metadata = {
     "Have a business or product enquiry? Tell us what you need and we'll get back to you. Claim early access pricing for Restaurant Direct.",
 };
 
-export default function Enquiry() {
+const INTEREST_SLUGS: Record<string, string> = {
+  "early-access": "Restaurant Direct — Early Access Pricing",
+  "restaurant-direct": "Restaurant Direct — General enquiry",
+  "website-starter": "Website package — Starter (£120)",
+  "website-ecommerce": "Website package — Ecommerce (£300)",
+  "website-professional": "Website package — Professional (£500)",
+  "website-enterprise": "Website package — Enterprise Pro (£1300)",
+  crm: "CRM System",
+  erp: "ERP Solutions",
+  hrm: "HRM Software",
+  "project-management": "Project Management",
+  "mobile-apps": "Mobile Apps (Android & iOS)",
+  marketing: "Digital / Social Media Marketing",
+  "ai-analytics": "AI-Analytics",
+};
+
+export default async function Enquiry({
+  searchParams,
+}: {
+  searchParams: Promise<{ interest?: string }>;
+}) {
+  const { interest } = await searchParams;
+  const defaultInterest = interest ? INTEREST_SLUGS[interest] : undefined;
   return (
     <>
       {/* HERO (dark) */}
@@ -41,7 +63,7 @@ export default function Enquiry() {
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr]">
           <Reveal>
-            <EnquiryForm />
+            <EnquiryForm defaultInterest={defaultInterest} />
           </Reveal>
 
           <div className="space-y-6">

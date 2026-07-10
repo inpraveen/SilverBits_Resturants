@@ -12,6 +12,7 @@ import {
   UtensilsCrossed,
   ShoppingCart,
   Users,
+  Globe,
   LayoutGrid,
 } from "lucide-react";
 import Logo from "./Logo";
@@ -25,17 +26,24 @@ const products = [
     soon: false,
   },
   {
+    href: "/products#websites",
+    label: "Website Packages",
+    desc: "Launch-ready websites from £120",
+    icon: Globe,
+    soon: false,
+  },
+  {
+    href: "/products#software",
+    label: "CRM · ERP · HRM",
+    desc: "Business software, fully owned",
+    icon: Users,
+    soon: false,
+  },
+  {
     href: "/products#coming-soon",
     label: "E-commerce Platform",
     desc: "Full online store system",
     icon: ShoppingCart,
-    soon: true,
-  },
-  {
-    href: "/products#coming-soon",
-    label: "CRM Platform",
-    desc: "Customer management & automation",
-    icon: Users,
     soon: true,
   },
 ];
@@ -54,7 +62,8 @@ export default function Nav() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Pages without a dark hero need ink-coloured nav text from the start
-  const lightPage = pathname === "/privacy" || pathname === "/terms";
+  const lightPage =
+    pathname === "/privacy" || pathname === "/terms" || pathname === "/admin";
   const solid = scrolled || open || lightPage;
   const productActive =
     pathname.startsWith("/restaurant-direct") || pathname.startsWith("/products");

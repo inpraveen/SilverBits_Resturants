@@ -36,6 +36,29 @@ npm run dev    # http://localhost:3000
 npm run build  # production build (static)
 ```
 
+## Leads database & admin
+
+Every CTA funnels into `/enquiry` (early-access and product CTAs carry an
+`?interest=` parameter that preselects the dropdown). Submissions are:
+
+1. **Stored in SQLite** at `data/enquiries.db` via `POST /api/enquiry`
+2. **Emailed** (best-effort copy) via FormSubmit to info@silverbits.co.uk
+
+Manage leads at **`/admin`** — enter the admin key, then view, filter by
+recency, set status (new / contacted / closed), or delete. The key comes from
+the `ADMIN_KEY` env var (defaults to `silverbits2026` — set your own in
+`.env.local` before deploying).
+
+> Note: SQLite means the site now needs a Node host (`next start`, VPS,
+> Railway, Fly.io). On serverless hosts like Vercel the filesystem is
+> ephemeral — swap `lib/db.ts` for Supabase/Postgres before deploying there.
+
+## Investor MVP prompt
+
+`INVESTOR-MVP-PROMPT.md` contains a self-contained one-shot prompt that
+builds a full Restaurant Direct product demo (ordering site → kitchen display
+→ owner dashboard, seeded SQLite) for investor meetings.
+
 ## TODO before go-live
 
 1. **Demo URL** — `DEMO_URL` in `components/Buttons.tsx` is a placeholder

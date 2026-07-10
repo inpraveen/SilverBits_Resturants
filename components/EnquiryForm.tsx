@@ -4,19 +4,45 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 
-/* Submissions are delivered by FormSubmit to info@silverbits.co.uk.
-   The first real submission triggers a one-time activation email to
-   that inbox — click the link once and all future leads flow through. */
-const ENDPOINT = "https://formsubmit.co/ajax/info@silverbits.co.uk";
+/* Leads are stored in the Silver Bits database via /api/enquiry
+   (view them at /admin). A copy is also emailed via FormSubmit to
+   info@silverbits.co.uk — first real submission triggers a one-time
+   activation email to that inbox. */
+const EMAIL_ENDPOINT = "https://formsubmit.co/ajax/info@silverbits.co.uk";
+
+export const INTERESTS = [
+  "Restaurant Direct — Early Access Pricing",
+  "Restaurant Direct — General enquiry",
+  "Website package — Starter (£120)",
+  "Website package — Ecommerce (£300)",
+  "Website package — Professional (£500)",
+  "Website package — Enterprise Pro (£1300)",
+  "CRM System",
+  "ERP Solutions",
+  "HRM Software",
+  "Project Management",
+  "Mobile Apps (Android & iOS)",
+  "Digital / Social Media Marketing",
+  "AI-Analytics",
+  "Something else",
+];
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 const inputCls =
   "w-full rounded-xl border border-line bg-white px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-ink/35 outline-none transition-all duration-200 focus:border-accent focus:ring-4 focus:ring-accent/10 aria-[invalid=true]:border-red-500";
 
-export default function EnquiryForm() {
+export default function EnquiryForm({
+  defaultInterest,
+}: {
+  defaultInterest?: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const preselect =
+    defaultInterest && INTERESTS.includes(defaultInterest)
+      ? defaultInterest
+      : INTERESTS[0];
 
   function validateField(name: string, value: string): string {
     if (name === "name" && value.trim().length < 2)
@@ -58,13 +84,34 @@ export default function EnquiryForm() {
     }
 
     setStatus("sending");
+    const payload = {
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      phone: String(data.get("phone") ?? ""),
+      business: String(data.get("business") ?? ""),
+      interest: String(data.get("interest") ?? ""),
+      message: String(data.get("message") ?? ""),
+      source:
+        typeof window !== "undefined"
+          ? window.location.pathname + window.location.search
+          : "",
+    };
     try {
-      const res = await fetch(ENDPOINT, {
+      // Primary: store the lead in the Silver Bits database
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+
+      // Best-effort: email a copy — never blocks the success state
+      fetch(EMAIL_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json" },
         body: data,
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      }).catch(() => {});
+
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -200,14 +247,13 @@ export default function EnquiryForm() {
           <select
             id="interest"
             name="interest"
-            defaultValue="Restaurant Direct — Early Access Pricing"
+            key={preselect}
+            defaultValue={preselect}
             className={`${inputCls} cursor-pointer`}
           >
-            <option>Restaurant Direct — Early Access Pricing</option>
-            <option>Restaurant Direct — General enquiry</option>
-            <option>E-commerce Platform (coming soon)</option>
-            <option>CRM Platform (coming soon)</option>
-            <option>Something else</option>
+            {INTERESTS.map((i) => (
+              <option key={i}>{i}</option>
+            ))}
           </select>
         </div>
 

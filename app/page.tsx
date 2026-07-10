@@ -223,7 +223,7 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-3">
               <PrimaryCta href="/restaurant-direct">Explore</PrimaryCta>
-              <TextCta href="/enquiry">Claim early access</TextCta>
+              <TextCta href="/enquiry?interest=early-access">Claim early access</TextCta>
             </div>
           </div>
         </Reveal>
@@ -317,7 +317,7 @@ export default function Home() {
               access pricing while it lasts.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <PrimaryCta href="/enquiry" dark size="lg">
+              <PrimaryCta href="/enquiry?interest=early-access" dark size="lg">
                 Claim Early Access Pricing
               </PrimaryCta>
               <DemoCta dark size="lg" />

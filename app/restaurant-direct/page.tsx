@@ -93,7 +93,7 @@ export default function RestaurantDirect() {
               </Reveal>
               <Reveal delay={0.6} y={16}>
                 <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <PrimaryCta href="/enquiry" dark size="lg">
+                  <PrimaryCta href="/enquiry?interest=early-access" dark size="lg">
                     Claim Early Access Pricing
                   </PrimaryCta>
                   <DemoCta dark size="lg" />
@@ -208,7 +208,7 @@ export default function RestaurantDirect() {
                 </span>
               </h2>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                <PrimaryCta href="/enquiry" dark size="lg">
+                <PrimaryCta href="/enquiry?interest=early-access" dark size="lg">
                   Claim Early Access Pricing
                 </PrimaryCta>
                 <DemoCta dark size="lg" />
