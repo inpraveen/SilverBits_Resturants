@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 data/
 .env.local
+
+# agent tooling runtime artifacts (ruflo / claude-flow / ECC)
+.claude-flow/
+.claude/proven-config.json
+.claude/.proven-config-version

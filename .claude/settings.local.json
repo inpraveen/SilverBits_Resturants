@@ -32,7 +32,10 @@
       "Bash(python3 -c \"import json,sys; print\\('status now:', json.load\\(sys.stdin\\)['enquiries'][0]['status']\\)\")",
       "Bash(curl -s -X DELETE \"http://localhost:3000/api/enquiry?key=silverbits2026&id=1\")",
       "Bash(python3 -c \"import json,sys; print\\('rows after delete:', len\\(json.load\\(sys.stdin\\)['enquiries']\\)\\)\")",
-      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Leads database + admin, full product catalogue, investor MVP prompt *)"
+      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Leads database + admin, full product catalogue, investor MVP prompt *)",
+      "WebFetch(domain:www.youtube.com)",
+      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Ignore agent tooling runtime artifacts \\(ruflo/claude-flow/ECC\\) *)",
+      "Bash(git remote *)"
     ]
   }
 }
