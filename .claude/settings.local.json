@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p ~/.claude/skills)",
+      "Bash(cp -R /private/tmp/claude-501/-Users-praveenkumar-Claude-Code-Silverbits/08f8a306-02d2-41ce-88a3-f584a17fe3be/scratchpad/anthropic-skills/skills/frontend-design ~/.claude/skills/frontend-design)",
+      "Read(//Users/praveenkumar/.claude/skills/**)",
+      "Bash(curl -sL https://raw.githubusercontent.com/nextlevelbuilder/ui-ux-pro-max-skill/main/README.md)",
+      "Bash(npm install *)",
+      "Bash(uipro init *)",
+      "Bash(npm root *)",
+      "Bash(npm bin *)",
+      "Bash(ls \"$\\(npm root -g\\)/ui-ux-pro-max-cli/bin\")",
+      "Bash(npm prefix *)",
+      "Bash(ls \"$\\(npm prefix -g\\)/bin\")",
+      "Bash(ls ~/.claude/plugins/cache/ecc/ecc/2.0.0/skills | paste -sd' ' - | fold -s -w 110)",
+      "Bash(python3 ~/.claude/skills/ui-ux-pro-max/scripts/search.py \"premium B2B SaaS software product studio ownership tech elegant\" --design-system -p \"Silver Bits\")",
+      "Read(//Users/praveenkumar/Claude_Code/**)",
+      "Bash(npx --yes create-next-app@latest silverbits-site --ts --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['dependencies']\\)\")",
+      "Bash(npm run *)",
+      "WebFetch(domain:www.pinterest.com)",
+      "Bash(gh auth *)",
+      "Bash(git add *)",
+      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Silver Bits website: hybrid light/dark theme, product nav dropdown, restaurant showcase, premium animations *)"
+    ]
+  }
+}

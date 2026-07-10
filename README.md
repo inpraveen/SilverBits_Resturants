@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Silver Bits — Company Website
 
-## Getting Started
+Premium marketing site for **Silver Bits** (silverbits.co.uk), a UK digital
+product studio in Norwich. Product-led SaaS site centred on the flagship
+product **Restaurant Direct** (zero-commission restaurant ordering).
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, all pages statically prerendered)
+- **Tailwind CSS 4** — design tokens in `app/globals.css`
+- **framer-motion** — entrance/scroll animations (respects `prefers-reduced-motion`)
+- **lucide-react** — icons
+
+## Pages
+
+| Route | Purpose |
+|---|---|
+| `/` | Hero, Restaurant Direct overview, Why Silver Bits, 5-step process, final CTA |
+| `/restaurant-direct` | Flagship product landing page (4 channels, pillars, early access CTA) |
+| `/products` | Ecosystem: Restaurant Direct + CRM & E-commerce (coming soon) |
+| `/about` | Company story, at-a-glance, core principles |
+| `/enquiry` | Lead-capture form + early access pricing + direct contact |
+| `/privacy`, `/terms` | Legal |
+
+## Design system
+
+Hybrid light/dark: warm paper (`#f7f7f5`) pages with graphite (`#0b0d12`)
+showcase bands, silver metallic gradient headings (`.text-metal`), cobalt
+accent (`#2f5bff`). Type: **Fraunces** (display) + **Inter** (body).
+All tokens live in `app/globals.css` under `@theme`.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev    # http://localhost:3000
+npm run build  # production build (static)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## TODO before go-live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Demo URL** — `DEMO_URL` in `components/Buttons.tsx` is a placeholder
+   (`#demo`). Point it at the Mumbai Restaurant demo site.
+2. **Enquiry form activation** — the form posts to FormSubmit for
+   `info@silverbits.co.uk` (`components/EnquiryForm.tsx`). The **first real
+   submission** sends a one-time activation email to that inbox — click the
+   link once and all future leads arrive by email. No account needed.
+3. **Phone number** — footer omits phone until one is available.
+4. **Logo** — `components/Logo.tsx` is a code-drawn SVG ingot + wordmark;
+   replace with official brand asset if one is produced later.
+5. **Domain metadata** — `metadataBase` in `app/layout.tsx` is set to
+   `https://silverbits.co.uk`; update if deploying elsewhere.
