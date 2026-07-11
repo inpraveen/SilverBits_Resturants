@@ -43,7 +43,8 @@
       "Bash(curl -s -b /tmp/rd.jar -X POST http://localhost:3000/api/portal/menu -H 'Content-Type: application/json' -d '{\"name\":\"Wild Mushroom Arancini\",\"category\":\"Starters\",\"price_p\":850,\"stock\":12}' -o /dev/null -w \"%{http_code}\\\\n\")",
       "Bash(curl -s -b /tmp/rd.jar -c /tmp/rd.jar -X DELETE http://localhost:3000/api/portal/auth -o /dev/null)",
       "Bash(curl -s -b /tmp/rd.jar -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000/api/portal/summary)",
-      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Aurora gradient theme: modern indigo->violet->fuchsia identity *)"
+      "Bash(git -c 'user.name=Praveen Kumar' -c user.email=praveen91.uk@gmail.com commit -m 'Aurora gradient theme: modern indigo->violet->fuchsia identity *)",
+      "Bash(gh --version)"
     ]
   }
 }

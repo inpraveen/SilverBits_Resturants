@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
-/* ─── Silver Bits Design Tokens ─────────────────────────────── */
+/* ─── Silver Bits Design Tokens — Maison (luxury restaurant) ── */
 
 @theme inline {
-  /* Aurora theme — modern gradient identity (indigo → violet → fuchsia).
-     Light-first surfaces with deep plum-navy dark bands. Gradient stops
-     below drive .text-aurora / .bg-aurora / .glow-aurora utilities. */
-  --color-paper: #f7f7fb;
-  --color-ink: #1a1330;
-  --color-ink-soft: #5b5473;
-  --color-graphite: #17132e;
-  --color-graphite-soft: #241c45;
-  --color-line: #e8e6f1;
-  --color-line-dark: #382f5e;
-  --color-silver: #c9c6db;
-  --color-silver-bright: #f0eef8;
-  --color-accent: #7c3aed;
-  --color-accent-deep: #6d28d9;
+  /* Maison — luxury restaurant identity. Warm ivory surfaces, deep
+     espresso dark bands, champagne-gold accent. Gradient stops below
+     drive the .text-aurora / .bg-aurora / .glow-aurora utilities
+     (now a champagne → gold → bronze shimmer). */
+  --color-paper: #f6f1e7;
+  --color-ink: #241c13;
+  --color-ink-soft: #6b5d4b;
+  --color-graphite: #1a140d;
+  --color-graphite-soft: #272017;
+  --color-line: #e7ddcb;
+  --color-line-dark: #3d3225;
+  --color-silver: #d6c9b2;
+  --color-silver-bright: #f4ecdd;
+  --color-accent: #a67c3d;
+  --color-accent-deep: #855f2a;
 
-  /* Aurora gradient stops */
-  --grad-1: #6366f1; /* indigo */
-  --grad-2: #8b5cf6; /* violet */
-  --grad-3: #d946ef; /* fuchsia */
+  /* Champagne-gold gradient stops */
+  --grad-1: #e6cd92; /* champagne */
+  --grad-2: #c9a460; /* gold */
+  --grad-3: #9c7434; /* bronze */
 
   /* Restaurant showcase palette — warm, appetising */
   --color-cream: #faf3e7;
@@ -67,9 +68,9 @@ body {
   color: #fff;
 }
 
-/* Silver metallic text with a slow moving sheen — used on dark bands */
+/* Champagne-platinum text with a slow moving sheen — used on dark bands */
 .text-metal {
-  background: linear-gradient(115deg, #fafbfc 0%, #d7dbe2 25%, #9aa3b2 40%, #f4f6f9 55%, #b7bec9 70%, #e8ebf0 85%, #a8b0bd 100%);
+  background: linear-gradient(115deg, #f6ecd8 0%, #e0c99a 25%, #bd9c62 40%, #f2e6cd 55%, #cbaf7f 70%, #ecdfc2 85%, #c2a674 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -95,7 +96,7 @@ body {
 }
 
 .glow-accent {
-  background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(124, 58, 237, 0.22), transparent 70%);
+  background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(166, 124, 61, 0.24), transparent 70%);
 }
 
 /* ── Aurora gradient system ─────────────────────────────────── */
@@ -128,23 +129,23 @@ body {
 .bg-aurora-soft {
   background-image: linear-gradient(
     115deg,
-    rgba(99, 102, 241, 0.12),
-    rgba(217, 70, 239, 0.12)
+    rgba(201, 164, 96, 0.14),
+    rgba(156, 116, 52, 0.14)
   );
 }
 
-/* Multi-point aurora mesh glow for hero / feature bands */
+/* Multi-point champagne-gold mesh glow for hero / feature bands */
 .glow-aurora {
   background:
-    radial-gradient(40% 55% at 18% 22%, rgba(99, 102, 241, 0.38), transparent 70%),
-    radial-gradient(38% 50% at 82% 30%, rgba(217, 70, 239, 0.30), transparent 70%),
-    radial-gradient(50% 55% at 55% 88%, rgba(139, 92, 246, 0.34), transparent 72%);
-  filter: saturate(1.15);
+    radial-gradient(42% 55% at 18% 22%, rgba(230, 205, 146, 0.26), transparent 70%),
+    radial-gradient(40% 50% at 82% 28%, rgba(156, 116, 52, 0.22), transparent 70%),
+    radial-gradient(52% 58% at 55% 90%, rgba(201, 164, 96, 0.24), transparent 72%);
+  filter: saturate(1.05);
 }
 .glow-aurora-soft {
   background:
-    radial-gradient(45% 55% at 15% 10%, rgba(99, 102, 241, 0.14), transparent 70%),
-    radial-gradient(45% 55% at 88% 20%, rgba(217, 70, 239, 0.12), transparent 70%);
+    radial-gradient(45% 55% at 15% 10%, rgba(230, 205, 146, 0.14), transparent 70%),
+    radial-gradient(45% 55% at 88% 20%, rgba(156, 116, 52, 0.12), transparent 70%);
 }
 
 /* Gradient hairline */
