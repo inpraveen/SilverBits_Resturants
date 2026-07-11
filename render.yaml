@@ -1,0 +1,27 @@
+# Render Blueprint — one-click deploy for the Silver Bits site.
+# In the Render dashboard: New → Blueprint → connect this GitHub repo.
+# Render reads this file and provisions the service automatically.
+#
+# Notes:
+# - Free web service = a persistent Node process, so better-sqlite3 works.
+# - The ./data SQLite files live on the instance's ephemeral disk: they are
+#   re-seeded automatically on every boot/redeploy (fine for the demo/MVP).
+#   To make enquiries + portal data survive redeploys, attach a paid Disk
+#   mounted at /opt/render/project/src/data.
+services:
+  - type: web
+    name: silverbits
+    runtime: node
+    plan: free
+    region: frankfurt        # closest to Norwich, UK; change if you prefer
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      # Owner-portal demo password (defaults to demo2026 if unset).
+      - key: PORTAL_DEMO_PASSWORD
+        sync: false
