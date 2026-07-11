@@ -3,20 +3,25 @@
 /* ─── Silver Bits Design Tokens ─────────────────────────────── */
 
 @theme inline {
-  /* Moved away from black → deep indigo-navy. Dark bands are now a rich
-     blue-violet rather than near-black; light-on-dark text tokens
-     (silver / silver-bright / white) stay legible unchanged. */
-  --color-paper: #f6f7fb;
-  --color-ink: #171a2e;
-  --color-ink-soft: #565d76;
-  --color-graphite: #181c34;
-  --color-graphite-soft: #232a48;
-  --color-line: #e5e6ee;
-  --color-line-dark: #333a5c;
-  --color-silver: #c7ccdb;
-  --color-silver-bright: #eef0f6;
-  --color-accent: #4f5bff;
-  --color-accent-deep: #3538d8;
+  /* Aurora theme — modern gradient identity (indigo → violet → fuchsia).
+     Light-first surfaces with deep plum-navy dark bands. Gradient stops
+     below drive .text-aurora / .bg-aurora / .glow-aurora utilities. */
+  --color-paper: #f7f7fb;
+  --color-ink: #1a1330;
+  --color-ink-soft: #5b5473;
+  --color-graphite: #17132e;
+  --color-graphite-soft: #241c45;
+  --color-line: #e8e6f1;
+  --color-line-dark: #382f5e;
+  --color-silver: #c9c6db;
+  --color-silver-bright: #f0eef8;
+  --color-accent: #7c3aed;
+  --color-accent-deep: #6d28d9;
+
+  /* Aurora gradient stops */
+  --grad-1: #6366f1; /* indigo */
+  --grad-2: #8b5cf6; /* violet */
+  --grad-3: #d946ef; /* fuchsia */
 
   /* Restaurant showcase palette — warm, appetising */
   --color-cream: #faf3e7;
@@ -86,11 +91,66 @@ body {
 
 /* Soft radial glow behind hero mockups */
 .glow-silver {
-  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(199, 204, 214, 0.14), transparent 70%);
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(199, 204, 214, 0.12), transparent 70%);
 }
 
 .glow-accent {
-  background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(79, 91, 255, 0.20), transparent 70%);
+  background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(124, 58, 237, 0.22), transparent 70%);
+}
+
+/* ── Aurora gradient system ─────────────────────────────────── */
+
+/* Animated gradient text (indigo → violet → fuchsia) */
+.text-aurora {
+  background: linear-gradient(
+    115deg,
+    var(--grad-1) 0%,
+    var(--grad-2) 45%,
+    var(--grad-3) 75%,
+    var(--grad-2) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 8s linear infinite;
+}
+
+/* Solid gradient fill — CTAs, chips, icon tiles */
+.bg-aurora {
+  background-image: linear-gradient(
+    115deg,
+    var(--grad-1) 0%,
+    var(--grad-2) 50%,
+    var(--grad-3) 100%
+  );
+}
+.bg-aurora-soft {
+  background-image: linear-gradient(
+    115deg,
+    rgba(99, 102, 241, 0.12),
+    rgba(217, 70, 239, 0.12)
+  );
+}
+
+/* Multi-point aurora mesh glow for hero / feature bands */
+.glow-aurora {
+  background:
+    radial-gradient(40% 55% at 18% 22%, rgba(99, 102, 241, 0.38), transparent 70%),
+    radial-gradient(38% 50% at 82% 30%, rgba(217, 70, 239, 0.30), transparent 70%),
+    radial-gradient(50% 55% at 55% 88%, rgba(139, 92, 246, 0.34), transparent 72%);
+  filter: saturate(1.15);
+}
+.glow-aurora-soft {
+  background:
+    radial-gradient(45% 55% at 15% 10%, rgba(99, 102, 241, 0.14), transparent 70%),
+    radial-gradient(45% 55% at 88% 20%, rgba(217, 70, 239, 0.12), transparent 70%);
+}
+
+/* Gradient hairline */
+.rule-aurora {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--grad-1), var(--grad-3), transparent);
 }
 
 /* Hairline rules */

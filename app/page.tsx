@@ -100,7 +100,7 @@ export default function Home() {
       {/* ── HERO (dark) ─────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-graphite text-silver-bright">
         <div className="bg-blueprint absolute inset-0" aria-hidden="true" />
-        <div className="glow-silver absolute inset-0" aria-hidden="true" />
+        <div className="glow-aurora absolute inset-0 opacity-70" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
@@ -119,7 +119,7 @@ export default function Home() {
                     <span key="1">Creating digital</span>,
                     <span key="2">
                       solutions for{" "}
-                      <span className="text-metal italic">your brand</span>
+                      <span className="text-aurora italic">your brand</span>
                     </span>,
                   ]}
                 />

@@ -21,13 +21,9 @@ export function PrimaryCta({
   return (
     <Link
       href={href}
-      className={`${base} ${
+      className={`${base} bg-aurora text-white shadow-[0_10px_30px_-8px_rgba(124,58,237,0.55)] hover:brightness-110 hover:shadow-[0_14px_38px_-8px_rgba(217,70,239,0.6)] ${
         size === "lg" ? "px-8 py-4 text-base" : "px-6 py-3 text-[0.95rem]"
-      } ${
-        dark
-          ? "bg-silver-bright text-graphite hover:bg-white shadow-[0_0_28px_rgba(238,240,244,0.18)]"
-          : "bg-ink text-white hover:bg-graphite-soft"
-      }`}
+      } ${dark ? "ring-1 ring-white/10" : ""}`}
     >
       {children}
       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
