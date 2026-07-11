@@ -98,16 +98,16 @@ export default function Home() {
   return (
     <>
       {/* ── HERO (dark) ─────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-graphite text-silver-bright">
-        <div className="bg-blueprint absolute inset-0" aria-hidden="true" />
-        <div className="glow-aurora absolute inset-0 opacity-70" aria-hidden="true" />
+      <section className="relative overflow-hidden bg-paper text-ink">
+        <div className="glow-aurora-soft absolute inset-0" aria-hidden="true" />
+        <div className="glow-silver absolute inset-0" aria-hidden="true" />
 
         <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
             <div>
               <Reveal y={0} delay={0.05}>
-                <p className="inline-flex items-center gap-2 rounded-full border border-line-dark px-4 py-1.5 text-[0.8rem] font-medium tracking-wide text-silver/80">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#7fd6a4]" />
+                <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/50 px-4 py-1.5 text-[0.8rem] font-medium tracking-wide text-ink-soft backdrop-blur-sm">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-basil" />
                   Digital product studio — Norwich, United Kingdom
                 </p>
               </Reveal>
@@ -126,7 +126,7 @@ export default function Home() {
               </h1>
 
               <Reveal delay={0.5} y={16}>
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-silver/75">
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
                   Built for ownership. Built to evolve with you. Commercial-grade
                   systems your business fully owns and controls.
                 </p>
@@ -134,18 +134,18 @@ export default function Home() {
 
               <Reveal delay={0.65} y={16}>
                 <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <PrimaryCta href="/restaurant-direct" dark size="lg">
+                  <PrimaryCta href="/restaurant-direct" size="lg">
                     Explore Restaurant Direct
                   </PrimaryCta>
-                  <DemoCta dark size="lg">
+                  <DemoCta size="lg">
                     View Demo
                   </DemoCta>
                 </div>
-                <p className="mt-5 text-sm text-silver/55">
+                <p className="mt-5 text-sm text-ink-soft">
                   Restaurant Direct — complete ordering system for restaurants.{" "}
                   <Link
                     href="/enquiry"
-                    className="text-silver underline decoration-silver/40 underline-offset-4 transition-colors hover:text-white cursor-pointer"
+                    className="font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-deep cursor-pointer"
                   >
                     Contact us
                   </Link>
@@ -159,7 +159,7 @@ export default function Home() {
           </div>
         </div>
 
-        <Marquee dark />
+        <Marquee />
       </section>
 
       {/* ── RESTAURANT DIRECT (light) ───────────────────────── */}

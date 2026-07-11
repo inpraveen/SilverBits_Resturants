@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import HideOnPortal from "@/components/HideOnPortal";
+import IntroCurtain from "@/components/IntroCurtain";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -45,6 +46,9 @@ export default function RootLayout({
       className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <HideOnPortal>
+          <IntroCurtain />
+        </HideOnPortal>
         <HideOnPortal>
           <Nav />
         </HideOnPortal>
