@@ -3,17 +3,20 @@
 /* ─── Silver Bits Design Tokens ─────────────────────────────── */
 
 @theme inline {
-  --color-paper: #f7f7f5;
-  --color-ink: #101114;
-  --color-ink-soft: #4b5058;
-  --color-graphite: #0b0d12;
-  --color-graphite-soft: #141821;
-  --color-line: #e4e4df;
-  --color-line-dark: #232834;
-  --color-silver: #c7ccd6;
-  --color-silver-bright: #eef0f4;
-  --color-accent: #2f5bff;
-  --color-accent-deep: #1e40d8;
+  /* Moved away from black → deep indigo-navy. Dark bands are now a rich
+     blue-violet rather than near-black; light-on-dark text tokens
+     (silver / silver-bright / white) stay legible unchanged. */
+  --color-paper: #f6f7fb;
+  --color-ink: #171a2e;
+  --color-ink-soft: #565d76;
+  --color-graphite: #181c34;
+  --color-graphite-soft: #232a48;
+  --color-line: #e5e6ee;
+  --color-line-dark: #333a5c;
+  --color-silver: #c7ccdb;
+  --color-silver-bright: #eef0f6;
+  --color-accent: #4f5bff;
+  --color-accent-deep: #3538d8;
 
   /* Restaurant showcase palette — warm, appetising */
   --color-cream: #faf3e7;
@@ -87,7 +90,7 @@ body {
 }
 
 .glow-accent {
-  background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(47, 91, 255, 0.18), transparent 70%);
+  background: radial-gradient(ellipse 50% 40% at 50% 45%, rgba(79, 91, 255, 0.20), transparent 70%);
 }
 
 /* Hairline rules */
